@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawson Hollow - Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@400;600&family=Playfair+Display:wght@400;600&family=Lato:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #faf7f4;
+            --primary-color: #5d4037;
+            --secondary-color: #79717a;
+            --accent-color: #97b6b7;
+            --card-bg: #e6d0c3;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="1" fill="%23e6d0c3" opacity=".2"/></svg>');
+            color: var(--primary-color);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .contact-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .page-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-heading h1 {
+            font-family: 'Ibarra Real Nova', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--primary-color);
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .page-heading p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin: 10px 0 0;
+            color: var(--secondary-color);
+        }
+
+        /* --- Contact Card --- */
+        .contact-card {
+            display: flex;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .contact-info {
+            flex: 1;
+            padding-right: 40px;
+            border-right: 1px solid #e0d9d2;
+        }
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+        .contact-info p {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .contact-info i {
+            margin-right: 15px;
+            color: var(--accent-color);
+            width: 20px; /* fixed icon size */
+            text-align: center;
+        }
+
+        .contact-form {
+            flex: 1;
+            padding-left: 40px;
+        }
+        .contact-form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dcd7d1;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #fcf8f5;
+            transition: border-color 0.3s ease;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        .contact-form button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .contact-form button:hover {
+            background-color: #7f9a9c;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-card {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .contact-info {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid #e0d9d2;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+            }
+            .contact-form {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="contact-page">
+    <section class="page-heading">
+        <h1>Let's Create Something Together</h1>
+        <p>Drop us a line and we'll be in touch soon.</p>
+    </section>
+
+    <div class="contact-card">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Vintage Lane, Nashville, TN</p>
+            <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+            <p><i class="fas fa-envelope"></i> hello@dawsonhollow.com</p>
+            <p><i class="fas fa-clock"></i> Mon - Sat, 9 AM - 6 PM</p>
+        </div>
+        <div class="contact-form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+            <button type="submit">Send Message</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawson Hollow - Tour</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@400;600&family=Playfair+Display:wght@400;600&family=Lato:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #faf7f4;
+            --primary-color: #5d4037;
+            --secondary-color: #79717a;
+            --accent-color: #97b6b7;
+            --card-bg: #e6d0c3;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1549488344-93c17a0d4ddc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(93,64,55,0.6));
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-family: 'Ibarra Real Nova', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* --- Tour Section (Timeline) --- */
+        .tour-section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: auto;
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Ibarra Real Nova', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        .tour-timeline {
+            position: relative;
+        }
+        .tour-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--accent-color);
+            transform: translateX(-50%);
+        }
+
+        .tour-card {
+            width: 45%;
+            padding: 25px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .tour-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .tour-card::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 15px;
+            height: 15px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            border: 3px solid var(--bg-color);
+            z-index: 1;
+        }
+
+        .tour-card:nth-child(even) {
+            left: 55%;
+        }
+        .tour-card:nth-child(even)::after {
+            left: -15px;
+        }
+        .tour-card:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        .tour-card:nth-child(odd)::after {
+            right: -15px;
+        }
+
+        .tour-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .tour-location {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        .ticket-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .ticket-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+        .icon {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+        .tour-card:nth-child(odd) .icon {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+        @media (max-width: 768px) {
+            .tour-timeline::before {
+                left: 20px;
+            }
+            .tour-card {
+                width: calc(100% - 40px);
+                left: 40px !important;
+                margin-left: 0;
+                text-align: left !important;
+            }
+            .tour-card::after {
+                left: -18px !important;
+            }
+            .tour-card:nth-child(odd) .icon {
+                margin-left: 0;
+                margin-right: 8px;
+            }
+        }
+        
+        /* --- Footer --- */
+        footer {
+            width: 100%;
+            background: var(--bg-color);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        footer i {
+            margin: 0 15px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+            transition: color 0.3s, transform 0.3s;
+        }
+        footer i:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>On Tour</h1>
+            <p>Catch Dawson Hollow live in a city near you</p>
+        </div>
+    </section>
+
+    <section class="tour-section">
+        <h2 class="section-title">Upcoming Shows</h2>
+        <div class="tour-timeline">
+            <div class="tour-card">
+                <div class="tour-date">Sept 10, 2025</div>
+                <div class="tour-location"><i class="fas fa-map-marker-alt icon"></i>Nashville, TN</div>
+                <a href="#" class="ticket-btn">Buy Tickets</a>
+            </div>
+            <div class="tour-card">
+                <div class="tour-date">Sept 15, 2025</div>
+                <div class="tour-location"><i class="fas fa-map-marker-alt icon"></i>The Pageant</div>
+                <a href="#" class="ticket-btn">Buy Tickets</a>
+            </div>
+            <div class="tour-card">
+                <div class="tour-date">Oct 2, 2025</div>
+                <div class="tour-location"><i class="fas fa-map-marker-alt icon"></i>Kansas City, MO</div>
+                <a href="#" class="ticket-btn">Buy Tickets</a>
+            </div>
+            <div class="tour-card">
+                <div class="tour-date">Oct 14, 2025</div>
+                <div class="tour-location"><i class="fas fa-map-marker-alt icon"></i>St. Louis, MO</div>
+                <a href="#" class="ticket-btn">Buy Tickets</a>
+            </div>
+            <div class="tour-card">
+                <div class="tour-date">Nov 5, 2025</div>
+                <div class="tour-location"><i class="fas fa-map-marker-alt icon"></i>Minneapolis, MN</div>
+                <a href="#" class="ticket-btn">Buy Tickets</a>
+            </div>
+            <div class="tour-card">
+                <div class="tour-date">Nov 18, 2025</div>
+                <div class="tour-location"><i class="fas fa-map-marker-alt icon"></i>Chicago, IL</div>
+                <a href="#" class="ticket-btn">Buy Tickets</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-spotify"></i>
+    </footer>
+</body>
+</html>

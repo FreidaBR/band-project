@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawson Hollow Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Lato:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f4e1d2, #d3d3d3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden; /* Prevent horizontal scrollbar */
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #5d4037;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #79717a;
+            font-style: italic;
+            margin-top: 0;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin-bottom: 80px;
+        }
+
+        .gallery-item {
+            position: absolute;
+            width: 300px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        .gallery-item:nth-child(1) { top: 20px; left: 10%; transform: rotate(-5deg); }
+        .gallery-item:nth-child(2) { top: 80px; left: 35%; transform: rotate(3deg); }
+        .gallery-item:nth-child(3) { top: 0px; left: 60%; transform: rotate(8deg); }
+        .gallery-item:nth-child(4) { top: 150px; left: 25%; transform: rotate(1deg); }
+        .gallery-item:nth-child(5) { top: -30px; left: 50%; transform: rotate(-7deg); }
+        .gallery-item:nth-child(6) { top: 100px; left: 75%; transform: rotate(4deg); }
+
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+        }
+
+        footer {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            bottom: 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+        }
+
+        footer i {
+            margin: 0 25px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #79717a;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        footer i:hover {
+            color: #5d4037;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DAWSON HOLLOW</h1>
+        <p>Capturing the Echoes</p>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-item" style="left: 5%; top: 10px;" onmouseover="this.style.transform='scale(1.1) rotate(0deg)'; this.style.zIndex='10';" onmouseout="this.style.transform='rotate(-5deg)'; this.style.zIndex='auto';">
+            <img src="image 18.png" alt="Dawson Hollow Live">
+        </div>
+        <div class="gallery-item" style="left: 30%; top: 120px;" onmouseover="this.style.transform='scale(1.1) rotate(0deg)'; this.style.zIndex='10';" onmouseout="this.style.transform='rotate(5deg)'; this.style.zIndex='auto';">
+            <img src="image 13.png" alt="Dawson Hollow Portrait">
+        </div>
+        <div class="gallery-item" style="left: 55%; top: 40px;" onmouseover="this.style.transform='scale(1.1) rotate(0deg)'; this.style.zIndex='10';" onmouseout="this.style.transform='rotate(-2deg)'; this.style.zIndex='auto';">
+            <img src="the-hunts-square-1.jpg" alt="Dawson Hollow Studio">
+        </div>
+        <div class="gallery-item" style="left: 70%; top: 180px;" onmouseover="this.style.transform='scale(1.1) rotate(0deg)'; this.style.zIndex='10';" onmouseout="this.style.transform='rotate(3deg)'; this.style.zIndex='auto';">
+            <img src="image 17 (1).png" alt="Dawson Hollow Backstage">
+        </div>
+        <div class="gallery-item" style="left: 40%; top: -10px;" onmouseover="this.style.transform='scale(1.1) rotate(0deg)'; this.style.zIndex='10';" onmouseout="this.style.transform='rotate(7deg)'; this.style.zIndex='auto';">
+            <img src="a4012456612_10.jpg" alt="Dawson Hollow On Tour">
+        </div>
+        <div class="gallery-item" style="left: 15%; top: 160px;" onmouseover="this.style.transform='scale(1.1) rotate(0deg)'; this.style.zIndex='10';" onmouseout="this.style.transform='rotate(-8deg)'; this.style.zIndex='auto';">
+            <img src="dawsonhollow.webp" alt="Dawson Hollow Fans">
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-home"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-envelope"></i>
+        <i class="fas fa-user-alt"></i>
+    </footer>
+</body>
+</html>
